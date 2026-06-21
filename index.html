@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GCI Galaxy — English Review | Workbook 0</title>
+<style>
+:root{--pd:#1a0a4e;--pm:#3d1a8a;--pl:#6b3fcb;--pg:#9d72f0;--gold:#ffd700;--mint:#00e5a0;--coral:#ff6b6b;--sky:#4fc3f7;--white:#fff;--light:#f3eeff;--card:#2a1060;--text:#e8e0ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:linear-gradient(135deg,#0d0530 0%,#1a0a4e 50%,#0d0530 100%);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(13,5,48,.97);backdrop-filter:blur(10px);border-bottom:2px solid var(--pl)}
+#nav-top{display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
+#nav-top h1{font-size:1.1rem;color:var(--gold);font-weight:800;letter-spacing:1px}
+#menu-btn{background:var(--pl);border:none;color:#fff;font-size:1.4rem;width:40px;height:40px;border-radius:8px;cursor:pointer}
+#nav-menu{display:none;padding:8px;background:rgba(13,5,48,.99);border-top:1px solid var(--pl)}
+#nav-menu.open{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.nav-item{background:var(--card);border:1px solid var(--pl);border-radius:8px;padding:8px 10px;cursor:pointer;font-size:.78rem;color:var(--text);text-align:center;transition:.2s}
+.nav-item:hover,.nav-item.active{background:var(--pl);color:#fff}
+.nav-item.done{border-color:var(--mint);color:var(--mint)}
+
+/* PROGRESS BAR */
+#progress-bar{height:4px;background:var(--pd);position:fixed;top:0;left:0;right:0;z-index:2000}
+#progress-fill{height:100%;background:linear-gradient(90deg,var(--mint),var(--gold));width:0%;transition:width .5s}
+
+/* MAIN */
+#main{padding-top:70px}
+.section{display:none;min-height:calc(100vh - 70px);padding:20px 16px 40px}
+.section.active{display:block;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTION HEADER */
+.sec-header{text-align:center;margin-bottom:24px;padding:20px;background:linear-gradient(135deg,var(--card),var(--pm));border-radius:16px;border:1px solid var(--pl);position:relative;overflow:hidden}
+.sec-header::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(155,114,240,.15) 0%,transparent 70%);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.sec-emoji{font-size:3rem;display:block;animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.sec-header h2{font-size:1.6rem;color:var(--gold);margin:8px 0 4px;text-shadow:0 0 20px var(--gold)}
+.sec-header p{font-size:.9rem;color:var(--pg);opacity:.9}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--pl);border-radius:14px;padding:16px;margin-bottom:16px}
+.card h3{color:var(--gold);margin-bottom:12px;font-size:1rem;display:flex;align-items:center;gap:8px}
+
+/* VIDEO */
+.video-wrap{border-radius:12px;overflow:hidden;margin-bottom:16px;background:#000;position:relative;padding-top:56.25%}
+.video-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+
+/* GRAMMAR TABLES */
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{background:var(--pm);color:var(--gold);padding:8px;text-align:left}
+td{padding:8px;border-bottom:1px solid rgba(107,63,203,.3)}
+tr:nth-child(even) td{background:rgba(61,26,138,.2)}
+.highlight{color:var(--mint);font-weight:bold}
+.example{background:rgba(0,229,160,.08);border-left:3px solid var(--mint);padding:8px 12px;margin:6px 0;border-radius:0 8px 8px 0;font-style:italic}
+
+/* FLASHCARDS */
+.flashcard-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.flashcard{perspective:600px;height:80px;cursor:pointer}
+.flashcard-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.fc-front,.fc-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:.9rem}
+.fc-front{background:linear-gradient(135deg,var(--pm),var(--pl));border:1px solid var(--pg);color:#fff;font-weight:bold}
+.fc-back{background:linear-gradient(135deg,#0a4a2a,#0d6b3a);border:1px solid var(--mint);color:var(--mint);transform:rotateY(180deg);font-size:.8rem}
+
+/* QUIZ */
+.quiz-q{font-size:1rem;color:var(--white);margin:12px 0 10px;font-weight:600}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.opt-btn{background:var(--pm);border:1px solid var(--pl);color:var(--text);padding:10px;border-radius:10px;cursor:pointer;font-size:.85rem;transition:.2s;text-align:center}
+.opt-btn:hover{background:var(--pl)}
+.opt-btn.correct{background:#0d6b3a;border-color:var(--mint);color:var(--mint)}
+.opt-btn.wrong{background:#6b0d0d;border-color:var(--coral);color:var(--coral)}
+.feedback{text-align:center;font-size:1.2rem;font-weight:bold;margin:8px 0;min-height:30px}
+.feedback.good{color:var(--mint)}
+.feedback.bad{color:var(--coral)}
+
+/* MATCHING */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.match-col{display:flex;flex-direction:column;gap:6px}
+.match-item{background:var(--pm);border:2px solid var(--pl);border-radius:8px;padding:10px;cursor:pointer;font-size:.85rem;text-align:center;transition:.2s;user-select:none}
+.match-item.selected{border-color:var(--gold);background:rgba(255,215,0,.15);color:var(--gold)}
+.match-item.matched{border-color:var(--mint);background:rgba(0,229,160,.1);color:var(--mint);cursor:default}
+.match-item.wrong-match{border-color:var(--coral);animation:shake .3s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* FILL IN BLANK */
+.blank-input{background:var(--pd);border:2px solid var(--pl);color:var(--white);padding:8px 12px;border-radius:8px;font-size:.95rem;width:100%;margin:6px 0;outline:none;transition:.2s}
+.blank-input:focus{border-color:var(--gold)}
+.blank-input.correct{border-color:var(--mint);background:rgba(0,229,160,.08)}
+.blank-input.wrong{border-color:var(--coral);background:rgba(255,107,107,.08)}
+.check-btn{background:linear-gradient(135deg,var(--pl),var(--pg));border:none;color:#fff;padding:12px 24px;border-radius:10px;cursor:pointer;font-size:.95rem;font-weight:bold;width:100%;margin-top:8px;transition:.2s}
+.check-btn:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(107,63,203,.5)}
+.next-btn{background:linear-gradient(135deg,var(--mint),#00b37a);border:none;color:#0d3d27;padding:12px 24px;border-radius:10px;cursor:pointer;font-size:.95rem;font-weight:bold;width:100%;margin-top:8px;display:none}
+.score-display{text-align:center;font-size:1.3rem;font-weight:bold;color:var(--gold);padding:12px;background:rgba(255,215,0,.08);border-radius:10px;margin-top:10px}
+
+/* ALPHABET */
+.alpha-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0}
+.alpha-btn{background:linear-gradient(135deg,var(--pm),var(--pl));border:none;color:#fff;padding:10px 4px;border-radius:8px;cursor:pointer;font-size:1.1rem;font-weight:bold;transition:.2s;text-align:center}
+.alpha-btn:hover{transform:scale(1.1);background:linear-gradient(135deg,var(--pl),var(--pg))}
+.alpha-sound{text-align:center;font-size:2rem;font-weight:bold;color:var(--gold);margin:12px 0;min-height:50px;transition:.3s}
+
+/* NUMBER GRID */
+.number-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.num-card{background:linear-gradient(135deg,var(--pm),var(--pl));border-radius:10px;padding:12px 6px;text-align:center;cursor:pointer;transition:.2s;border:1px solid var(--pl)}
+.num-card:hover{transform:scale(1.05);border-color:var(--gold)}
+.num-card .num{font-size:1.4rem;font-weight:bold;color:var(--gold)}
+.num-card .word{font-size:.7rem;color:var(--pg)}
+
+/* DRAG DROP */
+.drag-container{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:rgba(61,26,138,.2);border-radius:10px;min-height:50px;border:2px dashed var(--pl)}
+.drag-container.dragover{border-color:var(--gold);background:rgba(255,215,0,.08)}
+.drag-item{background:var(--pm);border:1px solid var(--pl);color:var(--text);padding:8px 12px;border-radius:8px;cursor:grab;font-size:.85rem;transition:.2s;user-select:none}
+.drag-item:active{cursor:grabbing;opacity:.7}
+.drop-zone{background:rgba(61,26,138,.3);border:2px dashed var(--pl);border-radius:8px;padding:10px;min-height:44px;margin:6px 0;display:flex;align-items:center;font-size:.85rem;color:var(--pg)}
+.drop-zone .drag-item{background:rgba(0,229,160,.15);border-color:var(--mint)}
+
+/* ANIMATIONS */
+.float-emoji{display:inline-block;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-15px) rotate(5deg)}}
+.spin-emoji{display:inline-block;animation:spin-slow 4s linear infinite}
+@keyframes spin-slow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.star{position:fixed;width:4px;height:4px;background:#fff;border-radius:50%;animation:twinkle var(--d,2s) ease-in-out infinite;opacity:var(--o,.5)}
+@keyframes twinkle{0%,100%{opacity:.1;transform:scale(1)}50%{opacity:1;transform:scale(1.5)}}
+
+/* NAV ARROWS */
+.nav-arrows{display:flex;gap:10px;margin-top:20px}
+.nav-arrows button{flex:1;padding:12px;border-radius:10px;border:none;cursor:pointer;font-size:.9rem;font-weight:bold;transition:.2s}
+.btn-prev{background:var(--card);color:var(--pg);border:1px solid var(--pl)}
+.btn-next{background:linear-gradient(135deg,var(--pl),var(--pg));color:#fff}
+.btn-prev:hover,.btn-next:hover{transform:translateY(-2px)}
+
+/* TITLE CARD */
+.title-banner{background:linear-gradient(135deg,var(--pm),var(--pd));border:2px solid var(--gold);border-radius:20px;padding:30px 20px;text-align:center;margin-bottom:20px}
+.title-banner h1{font-size:2rem;color:var(--gold);text-shadow:0 0 30px var(--gold);margin-bottom:8px}
+.title-banner p{color:var(--pg);font-size:.9rem}
+.section-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.pill{background:var(--pm);border:1px solid var(--pl);border-radius:20px;padding:6px 14px;font-size:.75rem;color:var(--text);cursor:pointer;transition:.2s}
+.pill:hover{background:var(--pl);color:#fff}
+
+/* RULE BOX */
+.rule-box{background:linear-gradient(135deg,rgba(0,229,160,.08),rgba(0,229,160,.03));border:1px solid var(--mint);border-radius:12px;padding:14px;margin:10px 0}
+.rule-box h4{color:var(--mint);margin-bottom:8px;font-size:.9rem}
+.rule-box p,.rule-box li{font-size:.85rem;color:var(--text);line-height:1.6}
+.rule-box ul{padding-left:16px}
+
+/* PRONUNCIATION BOX */
+.pron-box{background:linear-gradient(135deg,rgba(255,215,0,.08),rgba(255,215,0,.03));border:1px solid var(--gold);border-radius:12px;padding:14px;margin:10px 0}
+.pron-box h4{color:var(--gold);margin-bottom:8px}
+.pron-item{display:flex;justify-content:space-between;align-items:center;padding:8px;background:rgba(255,215,0,.05);border-radius:8px;margin:6px 0}
+.pron-say{color:var(--gold);font-size:1.1rem;font-weight:bold}
+.pron-like{color:var(--pg);font-size:.8rem}
+
+/* COMPLETION */
+.complete-badge{display:none;text-align:center;padding:16px;background:linear-gradient(135deg,rgba(0,229,160,.15),rgba(0,229,160,.05));border:2px solid var(--mint);border-radius:14px;margin-top:16px;animation:fadeIn .4s ease}
+.complete-badge.show{display:block}
+.complete-badge .trophy{font-size:3rem;animation:bounce 1s ease-in-out infinite}
+
+/* RESPONSIVE */
+@media(min-width:600px){
+  .options{grid-template-columns:1fr 1fr}
+  .alpha-grid{grid-template-columns:repeat(9,1fr)}
+  #nav-menu.open{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- Stars background -->
+<script>
+for(let i=0;i<40;i++){
+  let s=document.createElement('div');
+  s.className='star';
+  s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${1+Math.random()*3}s;--o:${.3+Math.random()*.7}`;
+  document.body.appendChild(s);
+}
+</script>
+
+<!-- Progress -->
+<div id="progress-bar"><div id="progress-fill"></div></div>
+
+<!-- Navigation -->
+<div id="nav">
+  <div id="nav-top">
+    <h1>⭐ GCI Galaxy — Workbook 0</h1>
+    <button id="menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
+  <div id="nav-menu">
+    <div class="nav-item" onclick="goTo('home')">🏠 Home</div>
+    <div class="nav-item" onclick="goTo('greetings')">👋 Greetings</div>
+    <div class="nav-item" onclick="goTo('howareyou')">😊 How Are You?</div>
+    <div class="nav-item" onclick="goTo('goodbye')">👋 Goodbye</div>
+    <div class="nav-item" onclick="goTo('articles')">📝 Articles</div>
+    <div class="nav-item" onclick="goTo('occupations')">👩‍⚕️ Occupations</div>
+    <div class="nav-item" onclick="goTo('alphabet')">🔤 Alphabet</div>
+    <div class="nav-item" onclick="goTo('verbBe')">✏️ Verb BE</div>
+    <div class="nav-item" onclick="goTo('contractions')">🔗 Contractions</div>
+    <div class="nav-item" onclick="goTo('questions')">❓ Yes/No Questions</div>
+    <div class="nav-item" onclick="goTo('titles')">🎩 Mr./Mrs./Ms./Miss</div>
+    <div class="nav-item" onclick="goTo('possessiveNouns')">📦 Possessive Nouns</div>
+    <div class="nav-item" onclick="goTo('possessiveAdj')">💼 Possessive Adj.</div>
+    <div class="nav-item" onclick="goTo('names')">🪪 Names</div>
+    <div class="nav-item" onclick="goTo('numbers')">🔢 Numbers</div>
+    <div class="nav-item" onclick="goTo('personal')">📱 Personal Info</div>
+    <div class="nav-item" onclick="goTo('whQuestions')">🌟 WH- Questions</div>
+  </div>
+</div>
+
+<div id="main">
+
+<!-- ===================== HOME ===================== -->
+<div class="section active" id="sec-home">
+  <div class="title-banner">
+    <div style="font-size:3rem;animation:bounce 2s ease-in-out infinite">🌟</div>
+    <h1>GCI Galaxy</h1>
+    <p style="font-size:1rem;color:var(--gold);margin:6px 0">English Review — Workbook 0</p>
+    <p>Practice all your English topics! Tap any topic below to start.</p>
+  </div>
+  <div class="card">
+    <h3>📚 Topics to Study</h3>
+    <div class="section-pills">
+      <div class="pill" onclick="goTo('greetings')">👋 Greetings</div>
+      <div class="pill" onclick="goTo('howareyou')">😊 How Are You?</div>
+      <div class="pill" onclick="goTo('goodbye')">👋 Goodbye</div>
+      <div class="pill" onclick="goTo('articles')">📝 Articles</div>
+      <div class="pill" onclick="goTo('occupations')">👩‍⚕️ Occupations</div>
+      <div class="pill" onclick="goTo('alphabet')">🔤 Alphabet</div>
+      <div class="pill" onclick="goTo('verbBe')">✏️ Verb BE</div>
+      <div class="pill" onclick="goTo('contractions')">🔗 Contractions</div>
+      <div class="pill" onclick="goTo('questions')">❓ Yes/No Questions</div>
+      <div class="pill" onclick="goTo('titles')">🎩 Titles</div>
+      <div class="pill" onclick="goTo('possessiveNouns')">📦 Possessives</div>
+      <div class="pill" onclick="goTo('numbers')">🔢 Numbers</div>
+      <div class="pill" onclick="goTo('personal')">📱 Personal Info</div>
+      <div class="pill" onclick="goTo('whQuestions')">🌟 WH- Questions</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>⭐ Your Progress</h3>
+    <div id="home-progress" style="font-size:.85rem;color:var(--pg)">Start a topic to track your progress!</div>
+  </div>
+  <div class="nav-arrows">
+    <button class="btn-next" onclick="goTo('greetings')">Start Learning! →</button>
+  </div>
+</div>
+
+<!-- ===================== GREETINGS ===================== -->
+<div class="section" id="sec-greetings">
+  <div class="sec-header">
+    <span class="sec-emoji">👋</span>
+    <h2>Greetings</h2>
+    <p>Learn how to say hello in English!</p>
+  </div>
+
+  <div class="card">
+    <h3>🎬 Watch & Learn</h3>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/WbXinG4GCHA" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📖 Formal Greetings</h3>
+    <table>
+      <tr><th>Greeting</th><th>Response</th></tr>
+      <tr><td class="highlight">Hello!</td><td>Hello! / Hi!</td></tr>
+      <tr><td class="highlight">Hi!</td><td>Hi! / Hello!</td></tr>
+      <tr><td class="highlight">Good morning!</td><td>Good morning!</td></tr>
+      <tr><td class="highlight">Good afternoon!</td><td>Good afternoon!</td></tr>
+      <tr><td class="highlight">Good evening!</td><td>Good evening!</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🤝 Introductions</h3>
+    <div class="rule-box">
+      <h4>Formula: I'm + [your name]</h4>
+      <p>Use this to tell people your name for the first time.</p>
+    </div>
+    <table>
+      <tr><th>What you say</th><th>Response</th></tr>
+      <tr><td class="highlight">I'm Maria.</td><td>Nice to meet you, Maria!</td></tr>
+      <tr><td class="highlight">I'm Carlos.</td><td>Glad to meet you, Carlos!</td></tr>
+      <tr><td class="highlight">I'm Ana.</td><td>It's a pleasure to meet you!</td></tr>
+    </table>
+    <div class="example">💬 "Hi! I'm Sofia." → "Nice to meet you, Sofia! I'm Luis."</div>
+    <div class="example">💬 "Hello! I'm Mr. Park." → "It's a pleasure to meet you, Mr. Park."</div>
+  </div>
+
+  <div class="card">
+    <h3>🎮 Flashcard Game — Click to flip!</h3>
+    <p style="font-size:.8rem;color:var(--pg);margin-bottom:10px">Tap each card to see the response</p>
+    <div class="flashcard-grid">
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flashcard-inner">
+          <div class="fc-front">👋 Hi!</div>
+          <div class="fc-back">Hi! / Hello! / Hey!</div>
+        </div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flashcard-inner">
+          <div class="fc-front">😊 Hello!</div>
+          <div class="fc-back">Hello! / Hi! Good to see you!</div>
+        </div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flashcard-inner">
+          <div class="fc-front">🌅 Good morning!</div>
+          <div class="fc-back">Good morning! Have a great day!</div>
+        </div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flashcard-inner">
+          <div class="fc-front">I'm Sofia.</div>
+          <div class="fc-back">Nice to meet you, Sofia! / Glad to meet you! / It's a pleasure!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🧩 Quiz — Choose the right response!</h3>
+    <div id="greet-quiz"></div>
+  </div>
+
+  <div class="nav-arrows">
+    <button class="btn-prev" onclick="goTo('home')">← Back</button>
+    <button class="btn-next" onclick="goTo('howareyou')">Next: How Are You? →</button>
+  </div>
+</div>
+
+<!-- ===================== HOW ARE YOU ===================== -->
+<div class="section" id="sec-howareyou">
+  <div class="sec-header">
+    <span class="sec-emoji">😊</span>
+    <h2>How Are You?</h2>
+    <p>Ask how someone is feeling and answer!</p>
+  </div>
+
+  <div class="card">
+    <h3>🎬 Watch & Learn</h3>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/V_OoBMaBDNA" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>❓ Ways to Ask</h3>
+    <table>
+      <tr><th>Question</th><th>Style</th></tr>
+      <tr><td class="highlight">How are you?</td><td>Formal / Neutral</td></tr>
+      <tr><td class="highlight">How are you doing?</td><td>Neutral</td></tr>
+      <tr><td class="highlight">How's everything?</td><td>Friendly</td></tr>
+      <tr><td class="highlight">How's it going?</td><td>Casual</td></tr>
+      <tr><td class="highlight">How you doing?</td><td>Very casual (like Joey from Friends!)</td></tr>
+    </table>
+    <div class="example">🎬 Famous line: Joey from Friends says "How YOU doin'?" — very casual and fun!</div>
+  </div>
+
+  <div class="card">
+    <h3>💬 Responses</h3>
+    <table>
+      <tr><th>Answer</th><th>Meaning</th><th>Emoji</th></tr>
+      <tr><td class="highlight">Fine / I'm fine</td><td>OK, normal</td><td>😐</td></tr>
+      <tr><td class="highlight">Great!</td><td>Very good!</td><td>😄</td></tr>
+      <tr><td class="highlight">Pretty good</td><td>Good</td><td>🙂</td></tr>
+      <tr><td class="highlight">Not bad</td><td>OK (not too bad)</td><td>😊</td></tr>
+      <tr><td class="highlight">So-so</td><td>Half good, half bad</td><td>😑</td></tr>
+      <tr><td class="highlight">Awful / Terrible</td><td>Very bad</td><td>😫</td></tr>
+    </table>
+    <div class="rule-box">
+      <h4>💡 Important Tip!</h4>
+      <p>After you answer, ask back: "And you?" or "And how about you?"</p>
+      <p style="margin-top:6px;color:var(--mint)">Example: "I'm fine, thanks. And you?"</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🎮 Mood Meter Game</h3>
+    <p style="font-size:.8rem;color:var(--pg);margin-bottom:10px">Tap the emoji that matches the word!</p>
+    <div id="mood-game"></div>
+  </div>
+
+  <div class="card">
+    <h3>🧩 Quiz — Fill in the blank!</h3>
+    <div id="hay-quiz"></div>
+  </div>
+
+  <div class="nav-arrows">
+    <button class="btn-prev" onclick="goTo('greetings')">← Greetings</button>
+    <button class="btn-next" onclick="goTo('goodbye')">Next: Goodbye →</button>
+  </div>
+</div>
+
+<!-- ===================== GOODBYE ===================== -->
+<div class="section" id="sec-goodbye">
+  <div class="sec-header">
+    <span class="sec-emoji">👋</span>
+    <h2>Ways to Say Goodbye</h2>
+    <p>Learn how to end a conversation in English!</p>
+  </div>
+
+  <div class="card">
+    <h3>🎬 Watch & Learn</h3>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/RJE_BoN2rIs" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>👋 Ways to Say Goodbye</h3>
+    <div class="flashcard-grid">
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flashcard-inner">
+          <div class="fc-front">Good-bye!</div>
+          <div class="fc-back">Formal. Use with teachers, bosses.</div>
+        </div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flashcard-inner">
+          <div class="fc-front">Bye! / Bye-bye!</div>
+          <div class="fc-back">Casual. Use with friends, family.</div>
+        </div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flashcard-inner">
+          <div class="fc-front">See you later!</div>
+          <div class="fc-back">You'll see them again (today or soon).</div>
+        </div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flashcard-inner">
+          <div class="fc-front">See you tomorrow!</div>
+          <div class="fc-back">You'll see them the next day.</div>
+        </div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flashcard-inner">
+          <div class="fc-front">Take care!</div>
+          <div class="fc-back">Be safe! (friendly and warm)</div>
+        </div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flashcard-inner">
+          <div class="fc-front">Good night!</div>
+          <div class="fc-back">Use when going to sleep or at night. NOT the same as "Good evening"!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🧩 Matching Game</h3>
+    <p style="font-size:.8rem;color:var(--pg);margin-bottom:10px">Match the goodbye to its meaning!</p>
+    <div id="bye-match"></div>
+  </div>
+
+  <div class="nav-arrows">
+    <button class="btn-prev" onclick="goTo('howareyou')">← How Are You?</button>
+    <button class="btn-next" onclick="goTo('articles')">Next: Articles →</button>
+  </div>
+</div>
+
+<!-- ===================== ARTICLES ===================== -->
+<div class="section" id="sec-articles">
+  <div class="sec-header">
+    <span class="sec-emoji">📝</span>
+    <h2>Articles: A, An, The</h2>
+    <p>When to use A, An, and The in English</p>
+  </div>
+
+  <div class="card">
+    <h3>🎬 Watch & Learn</h3>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/VCPWsQHpHy8" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📖 The Three Articles</h3>
+    <div class="rule-box">
+      <h4>🔵 A / AN — Indefinite (you don't know which one)</h4>
+      <ul>
+        <li>Use <strong>A</strong> before consonant sounds: <span style="color:var(--mint)">a teacher, a book, a university</span></li>
+        <li>Use <strong>AN</strong> before vowel sounds (a, e, i, o, u): <span style="color:var(--mint)">an apple, an engineer, an hour</span></li>
+        <li>Use for singular, countable nouns mentioned for the first time</li>
+      </ul>
+    </div>
+    <div class="rule-box">
+      <h4>🟡 THE — Definite (you know which one)</h4>
+      <ul>
+        <li>Use when there is only one: <span style="color:var(--gold)">the sun, the president</span></li>
+        <li>Use when mentioned again: <span style="color:var(--gold)">I saw a dog. The dog was big.</span></li>
+        <li>Use when it's clear which one: <span style="color:var(--gold)">Close the door! (we know which door)</span></li>
+      </ul>
+    </div>
+    <div class="rule-box">
+      <h4>⚪ NO ARTICLE — General ideas</h4>
+      <ul>
+        <li>Plural general nouns: <span style="color:var(--pg)">Teachers are important. (all teachers)</span></li>
+        <li>Uncountable nouns in general: <span style="color:var(--pg)">I love music. Water is cold.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>⚠️ Tricky Cases!</h3>
+    <table>
+      <tr><th>Word</th><th>Article</th><th>Why?</th></tr>
+      <tr><td>university</td><td class="highlight">a</td><td>sounds like "you" (consonant)</td></tr>
+      <tr><td>hour</td><td class="highlight">an</td><td>H is silent → vowel sound</td></tr>
+      <tr><td>honest</td><td class="highlight">an</td><td>H is silent → vowel sound</td></tr>
+      <tr><td>European</td><td class="highlight">a</td><td>sounds like "yoo" (consonant)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🧩 Quiz — A, AN, or THE?</h3>
+    <div id="articles-quiz"></div>
+  </div>
+
+  <div class="nav-arrows">
+    <button class="btn-prev" onclick="goTo('goodbye')">← Goodbye</button>
+    <button class="btn-next" onclick="goTo('occupations')">Next: Occupations →</button>
+  </div>
+</div>
+
+<!-- ===================== OCCUPATIONS ===================== -->
+<div class="section" id="sec-occupations">
+  <div class="sec-header">
+    <span class="sec-emoji">👩‍⚕️</span>
+    <h2>Occupations</h2>
+    <p>Jobs and professions in English!</p>
+  </div>
+
+  <div class="card">
+    <h3>🎬 Watch & Learn</h3>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/YdxPMmSNJn8" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>👥 Jobs Vocabulary</h3>
+    <div class="flashcard-grid" id="jobs-cards"></div>
+  </div>
+
+  <div class="card">
+    <h3>📖 How to Use — Verb BE + Occupation</h3>
+    <div class="example">I am a teacher. / She is a doctor. / He is an engineer.</div>
+    <div class="rule-box">
+      <h4>💡 Remember: Use A/AN before jobs!</h4>
+      <ul>
+        <li>I'm <strong>a</strong> teacher ✅ (NOT: I'm teacher ❌)</li>
+        <li>She's <strong>an</strong> actor ✅</li>
+        <li>He's <strong>a</strong> musician ✅</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🧩 Quiz — What's the job?</h3>
+    <div id="jobs-quiz"></div>
+  </div>
+
+  <div class="nav-arrows">
+    <button class="btn-prev" onclick="goTo('articles')">← Articles</button>
+    <button class="btn-next" onclick="goTo('alphabet')">Next: Alphabet →</button>
+  </div>
+</div>
+
+<!-- ===================== ALPHABET ===================== -->
+<div class="section" id="sec-alphabet">
+  <div class="sec-header">
+    <span class="sec-emoji">🔤</span>
+    <h2>The Alphabet</h2>
+    <p>26 letters — know them all!</p>
+  </div>
+
+  <div class="card">
+    <h3>🎬 Watch & Learn</h3>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/36IBDpTRVNE" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔤 Tap a letter to hear its name!</h3>
+    <div class="alpha-grid" id="alpha-grid"></div>
+    <div class="alpha-sound" id="alpha-display">👆 Tap a letter!</div>
+  </div>
+
+  <div class="card">
+    <h3>📝 Letter Names</h3>
+    <table>
+      <tr><th>Letter</th><th>Sounds Like</th><th>Letter</th><th>Sounds Like</th></tr>
+      <tr><td class="highlight">A</td><td>AY</td><td class="highlight">N</td><td>EN</td></tr>
+      <tr><td class="highlight">B</td><td>BEE</td><td class="highlight">O</td><td>OH</td></tr>
+      <tr><td class="highlight">C</td><td>SEE</td><td class="highlight">P</td><td>PEE</td></tr>
+      <tr><td class="highlight">D</td><td>DEE</td><td class="highlight">Q</td><td>KYOO</td></tr>
+      <tr><td class="highlight">E</td><td>EE</td><td class="highlight">R</td><td>AR</td></tr>
+      <tr><td class="highlight">F</td><td>EF</td><td class="highlight">S</td><td>ES</td></tr>
+      <tr><td class="highlight">G</td><td>JEE</td><td class="highlight">T</td><td>TEE</td></tr>
+      <tr><td class="highlight">H</td><td>AYCH</td><td class="highlight">U</td><td>YOO</td></tr>
+      <tr><td class="highlight">I</td><td>EYE</td><td class="highlight">V</td><td>VEE</td></tr>
+      <tr><td class="highlight">J</td><td>JAY</td><td class="highlight">W</td><td>DUB-ul-YOO</td></tr>
+      <tr><td class="highlight">K</td><td>KAY</td><td class="highlight">X</td><td>EKS</td></tr>
+      <tr><td class="highlight">L</td><td>EL</td><td class="highlight">Y</td><td>WHY</td></tr>
+      <tr><td class="highlight">M</td><td>EM</td><td class="highlight">Z</td><td>ZEE</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🧩 Spell It! Type the letter name</h3>
+    <div id="alpha-quiz"></div>
+  </div>
+
+  <div class="nav-arrows">
+    <button class="btn-prev" onclick="goTo('occupations')">← Occupations</button>
+    <button class="btn-next" onclick="goTo('verbBe')">Next: Verb BE →</button>
+  </div>
+</div>
+
+<!-- ===================== VERB BE ===================== -->
+<div class="section" id="sec-verbBe">
+  <div class="sec-header">
+    <span class="sec-emoji">✏️</span>
+    <h2>Verb BE</h2>
+    <p>am · is · are — the most important verb!</p>
+  </div>
+
+  <div class="card">
+    <h3>🎬 Watch & Learn</h3>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/3HpXMOf_9GE" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📖 Conjugation Table</h3>
+    <table>
+      <tr><th>Subject</th><th>Verb BE</th><th>Example</th></tr>
+      <tr><td>I</td><td class="highlight">am</td><td>I am a student.</td></tr>
+      <tr><td>You</td><td class="highlight">are</td><td>You are a teacher.</td></tr>
+      <tr><td>He</td><td class="highlight">is</td><td>He is a doctor.</td></tr>
+      <tr><td>She</td><td class="highlight">is</td><td>She is a singer.</td></tr>
+      <tr><td>It</td><td class="highlight">is</td><td>It is a book.</td></tr>
+      <tr><td>We</td><td class="highlight">are</td><td>We are students.</td></tr>
+      <tr><td>They</td><td class="highlight">are</td><td>They are teachers.</td></tr>
+    </table>
+    <div class="rule-box">
+      <h4>Memory Trick 🧠</h4>
+      <ul>
+        <li>I → <strong>am</strong> (only one person = me!)</li>
+        <li>He / She / It → <strong>is</strong> (one other person/thing)</li>
+        <li>You / We / They → <strong>are</strong> (more than one OR "you")</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>➖ Negative Form</h3>
+    <table>
+      <tr><th>Positive</th><th>Negative</th></tr>
+      <tr><td>I am a student.</td><td class="highlight">I am not a student.</td></tr>
+      <tr><td>She is a doctor.</td><td class="highlight">She is not a doctor.</td></tr>
+      <tr><td>They are teachers.</td><td class="highlight">They are not teachers.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🧩 Quiz — Fill in the blank!</h3>
+    <div id="verbBe-quiz"></div>
+  </div>
+
+  <div class="nav-arrows">
+    <button class="btn-prev" onclick="goTo('alphabet')">← Alphabet</button>
+    <button class="btn-next" onclick="goTo('contractions')">Next: Contractions →</button>
+  </div>
+</div>
+
+<!-- ===================== CONTRACTIONS ===================== -->
+<div class="section" id="sec-contractions">
+  <div class="sec-header">
+    <span class="sec-emoji">🔗</span>
+    <h2>Contractions</h2>
+    <p>Short forms — how we really speak!</p>
+  </div>
+
+  <div class="card">
+    <h3>🎬 Watch & Learn</h3>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/HbJxIZZNXnM" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔗 Positive Contractions</h3>
+    <table>
+      <tr><th>Full Form</th><th>Contraction</th><th>Example</th></tr>
+      <tr><td>I am</td><td class="highlight">I'm</td><td>I'm a student.</td></tr>
+      <tr><td>You are</td><td class="highlight">You're</td><td>You're a teacher.</td></tr>
+      <tr><td>He is</td><td class="highlight">He's</td><td>He's a doctor.</td></tr>
+      <tr><td>She is</td><td class="highlight">She's</td><td>She's a singer.</td></tr>
+      <tr><td>It is</td><td class="highlight">It's</td><td>It's a book.</td></tr>
+      <tr><td>We are</td><td class="highlight">We're</td><td>We're students.</td></tr>
+      <tr><td>They are</td><td class="highlight">They're</td><td>They're teachers.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>➖ Negative Contractions</h3>
+    <table>
+      <tr><th>Full Form</th><th>Contraction</th><th>Example</th></tr>
+      <tr><td>I am not</td><td class="highlight">I'm not</td><td>I'm not a doctor.</td></tr>
+      <tr><td>He/She/It is not</td><td class="highlight">isn't</td><td>She isn't a singer.</td></tr>
+      <tr><td>You/We/They are not</td><td class="highlight">aren't</td><td>They aren't teachers.</td></tr>
+    </table>
+    <div class="rule-box">
+      <h4>⚠️ Important Exception!</h4>
+      <p><strong>I'm not</strong> — There is NO "amn't" in English!</p>
+      <p style="margin-top:6px">❌ I amn't → ✅ I'm not</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🧩 Quiz — Full form or contraction?</h3>
+    <div id="contr-quiz"></div>
+  </div>
+
+  <div class="nav-arrows">
+    <button class="btn-prev" onclick="goTo('verbBe')">← Verb BE</button>
+    <button class="btn-next" onclick="goTo('questions')">Next: Yes/No Questions →</button>
+  </div>
+</div>
+
+<!-- ===================== YES/NO QUESTIONS ===================== -->
+<div class="section" id="sec-questions">
+  <div class="sec-header">
+    <span class="sec-emoji">❓</span>
+    <h2>Yes/No Questions</h2>
+    <p>How to ask questions with Verb BE</p>
+  </div>
+
+  <div class="card">
+    <h3>🎬 Watch & Learn</h3>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/LMIbNJmOKJ8" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📖 The Inversion Rule</h3>
+    <div class="rule-box">
+      <h4>Statement → Question: FLIP the subject and verb!</h4>
+      <p>Statement: <strong>Subject + BE</strong> → Question: <strong>BE + Subject?</strong></p>
+    </div>
+    <table>
+      <tr><th>Statement</th><th>Yes/No Question</th></tr>
+      <tr><td>You are a teacher.</td><td class="highlight">Are you a teacher?</td></tr>
+      <tr><td>He is a doctor.</td><td class="highlight">Is he a doctor?</td></tr>
+      <tr><td>She is a singer.</td><td class="highlight">Is she a singer?</td></tr>
+      <tr><td>They are students.</td><td class="highlight">Are they students?</td></tr>
+      <tr><td>I am late.</td><td class="highlight">Am I late?</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>✅❌ Short Answers</h3>
+    <table>
+      <tr><th>Question</th><th>Yes</th><th>No</th></tr>
+      <tr><td>Are you a student?</td><td class="highlight">Yes, I am.</td><td class="highlight">No, I'm not.</td></tr>
+      <tr><td>Is he a teacher?</td><td class="highlight">Yes, he is.</td><td class="highlight">No, he isn't.</td></tr>
+      <tr><td>Is she a doctor?</td><td class="highlight">Yes, she is.</td><td class="highlight">No, she isn't.</td></tr>
+      <tr><td>Are they students?</td><td class="highlight">Yes, they are.</td><td class="highlight">No, they aren't.</td></tr>
+    </table>
+    <div class="rule-box">
+      <h4>🚫 Never use contractions in short YES answers!</h4>
+      <p>✅ Yes, I am. &nbsp;|&nbsp; ❌ Yes, I'm. ← WRONG!</p>
+      <p style="margin-top:6px">✅ Yes, she is. &nbsp;|&nbsp; ❌ Yes, she's. ← WRONG!</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🧩 Quiz — Make the question!</h3>
+    <div id="questions-quiz"></div>
+  </div>
+
+  <div class="nav-arrows">
+    <button class="btn-prev" onclick="goTo('contractions')">← Contractions</button>
+    <button class="btn-next" onclick="goTo('titles')">Next: Mr./Mrs./Ms./Miss →</button>
+  </div>
+</div>
+
+<!-- ===================== TITLES ===================== -->
+<div class="section" id="sec-titles">
+  <div class="sec-header">
+    <span class="sec-emoji">🎩</span>
+    <h2>Mr. · Mrs. · Ms. · Miss</h2>
+    <p>Titles in English — pronunciation and when to use them!</p>
+  </div>
+
+  <div class="card">
+    <h3>🎬 Watch & Learn — Pronunciation!</h3>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/xUMiE9D6qP4" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔊 How to Pronounce Them</h3>
+    <div class="pron-box">
+      <h4>⚠️ Many students get confused! Learn these carefully:</h4>
+      <div class="pron-item">
+        <div>
+          <div class="pron-say">Mr.</div>
+          <div class="pron-like">sounds like: <strong>"MIS-ter"</strong></div>
+        </div>
+        <div style="color:var(--pg);font-size:.8rem">For MEN (married or not)</div>
+      </div>
+      <div class="pron-item">
+        <div>
+          <div class="pron-say">Mrs.</div>
+          <div class="pron-like">sounds like: <strong>"MIS-iz"</strong></div>
+        </div>
+        <div style="color:var(--pg);font-size:.8rem">For MARRIED women</div>
+      </div>
+      <div class="pron-item">
+        <div>
+          <div class="pron-say">Ms.</div>
+          <div class="pron-like">sounds like: <strong>"MIZ"</strong></div>
+        </div>
+        <div style="color:var(--pg);font-size:.8rem">For women (married or not — respectful!)</div>
+      </div>
+      <div class="pron-item">
+        <div>
+          <div class="pron-say">Miss</div>
+          <div class="pron-like">sounds like: <strong>"MIS"</strong></div>
+        </div>
+        <div style="color:var(--pg);font-size:.8rem">For UNMARRIED women (no dot!)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📋 When to Use Each</h3>
+    <table>
+      <tr><th>Title</th><th>Who?</th><th>Example</th></tr>
+      <tr><td class="highlight">Mr.</td><td>Any man</td><td>Mr. García, Mr. Johnson</td></tr>
+      <tr><td class="highlight">Mrs.</td><td>Married woman</td><td>Mrs. García (she's married)</td></tr>
+      <tr><td class="highlight">Ms.</td><td>Any woman</td><td>Ms. Kim (we don't know/care if married)</td></tr>
+      <tr><td class="highlight">Miss</td><td>Unmarried woman</td><td>Miss Smith (she's not married)</td></tr>
+    </table>
+    <div class="rule-box">
+      <h4>💡 Pro Tip: Use Ms. when you're not sure!</h4>
+      <p>If you don't know if a woman is married, use <strong>Ms.</strong> — it's always safe and polite.</p>
+    </div>
+    <div class="rule-box">
+      <h4>🔤 Dots matter!</h4>
+      <p>Mr<strong>.</strong> Mrs<strong>.</strong> and Ms<strong>.</strong> all have dots (abbreviations) — but <strong>Miss</strong> has NO dot!</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🎮 Titles Memory Game — Flip the cards!</h3>
+    <div class="flashcard-grid">
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flashcard-inner">
+          <div class="fc-front" style="font-size:1.4rem">Mr.</div>
+          <div class="fc-back"><strong>"MIS-ter"</strong><br>Any man<br>Mr. García ✅</div>
+        </div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flashcard-inner">
+          <div class="fc-front" style="font-size:1.4rem">Mrs.</div>
+          <div class="fc-back"><strong>"MIS-iz"</strong><br>Married woman<br>Mrs. Kim ✅</div>
+        </div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flashcard-inner">
+          <div class="fc-front" style="font-size:1.4rem">Ms.</div>
+          <div class="fc-back"><strong>"MIZ"</strong><br>Any woman<br>(safest choice!) ✅</div>
+        </div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flashcard-inner">
+          <div class="fc-front" style="font-size:1.4rem">Miss</div>
+          <div class="fc-back"><strong>"MIS"</strong><br>Unmarried woman<br>No dot! ✅</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🧩 Quiz — Which title?</h3>
+    <div id="titles-quiz"></div>
+  </div>
+
+  <div class="nav-arrows">
+    <button class="btn-prev" onclick="goTo('questions')">← Yes/No Questions</button>
+    <button class="btn-next" onclick="goTo('possessiveNouns')">Next: Possessive Nouns →</button>
+  </div>
+</div>
+
+<!-- ===================== POSSESSIVE NOUNS ===================== -->
+<div class="section" id="sec-possessiveNouns">
+  <div class="sec-header">
+    <span class="sec-emoji">📦</span>
+    <h2>Possessive Nouns</h2>
+    <p>Show who owns something with 's</p>
+  </div>
+
+  <div class="card">
+    <h3>🎬 Watch & Learn</h3>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/gOfkPo0kJMw" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📖 Three Rules</h3>
+    <div class="rule-box">
+      <h4>Rule 1: Singular noun → add 's</h4>
+      <p>the teacher<strong>'s</strong> book = the book belongs to the teacher</p>
+      <p style="margin-top:6px">Sara<strong>'s</strong> phone | Mr. García<strong>'s</strong> car | the cat<strong>'s</strong> tail</p>
+    </div>
+    <div class="rule-box">
+      <h4>Rule 2: Plural noun ending in -S → add just '</h4>
+      <p>the students<strong>'</strong> books = the books belong to the students</p>
+      <p style="margin-top:6px">the teachers<strong>'</strong> rooms | the boys<strong>'</strong> backpacks</p>
+    </div>
+    <div class="rule-box">
+      <h4>Rule 3: Irregular plural → add 's</h4>
+      <p>the children<strong>'s</strong> toys | the men<strong>'s</strong> shoes | the women<strong>'s</strong> team</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>⚠️ 's vs s' vs it's vs its</h3>
+    <table>
+      <tr><th>Form</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td class="highlight">Sara's</td><td>Belongs to Sara</td><td>Sara's book</td></tr>
+      <tr><td class="highlight">its</td><td>Belongs to it (no apostrophe!)</td><td>The cat licks its paw.</td></tr>
+      <tr><td class="highlight">it's</td><td>it is (contraction)</td><td>It's a big cat.</td></tr>
+    </table>
+    <div class="rule-box">
+      <h4>Common mistake! 🚨</h4>
+      <p>its = possessive (no apostrophe) → The dog wags <strong>its</strong> tail.</p>
+      <p>it's = it is → <strong>It's</strong> a beautiful day.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🧩 Quiz — Possessive or not?</h3>
+    <div id="pnoun-quiz"></div>
+  </div>
+
+  <div class="nav-arrows">
+    <button class="btn-prev" onclick="goTo('titles')">← Titles</button>
+    <button class="btn-next" onclick="goTo('possessiveAdj')">Next: Possessive Adjectives →</button>
+  </div>
+</div>
+
+<!-- ===================== POSSESSIVE ADJECTIVES ===================== -->
+<div class="section" id="sec-possessiveAdj">
+  <div class="sec-header">
+    <span class="sec-emoji">💼</span>
+    <h2>Possessive Adjectives</h2>
+    <p>my · your · his · her · its · our · their</p>
+  </div>
+
+  <div class="card">
+    <h3>🎬 Watch & Learn</h3>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/Q8q5TcFWLOI" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📖 Possessive Adjectives Table</h3>
+    <table>
+      <tr><th>Subject</th><th>Possessive Adj.</th><th>Example</th></tr>
+      <tr><td>I</td><td class="highlight">my</td><td>my book, my teacher</td></tr>
+      <tr><td>You</td><td class="highlight">your</td><td>your phone, your name</td></tr>
+      <tr><td>He</td><td class="highlight">his</td><td>his car, his job</td></tr>
+      <tr><td>She</td><td class="highlight">her</td><td>her bag, her job</td></tr>
+      <tr><td>It</td><td class="highlight">its</td><td>its color, its name</td></tr>
+      <tr><td>We</td><td class="highlight">our</td><td>our class, our school</td></tr>
+      <tr><td>They</td><td class="highlight">their</td><td>their teacher, their books</td></tr>
+    </table>
+    <div class="rule-box">
+      <h4>Key difference: Subject vs. Possessive</h4>
+      <p>He → his | She → her | They → their | We → our</p>
+      <p style="margin-top:6px;color:var(--mint)">She is a teacher. (subject) → Her name is Ana. (possessive)</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔗 Verb BE + Possessive Adjectives</h3>
+    <div class="example">What's your name? → My name is Luis.</div>
+    <div class="example">What's his job? → His job is doctor.</div>
+    <div class="example">What's their teacher's name? → Their teacher's name is Mr. García.</div>
+  </div>
+
+  <div class="card">
+    <h3>🧩 Quiz — Choose the right possessive!</h3>
+    <div id="padj-quiz"></div>
+  </div>
+
+  <div class="nav-arrows">
+    <button class="btn-prev" onclick="goTo('possessiveNouns')">← Possessive Nouns</button>
+    <button class="btn-next" onclick="goTo('names')">Next: Names →</button>
+  </div>
+</div>
+
+<!-- ===================== NAMES ===================== -->
+<div class="section" id="sec-names">
+  <div class="sec-header">
+    <span class="sec-emoji">🪪</span>
+    <h2>Names</h2>
+    <p>First name, last name, and middle name</p>
+  </div>
+
+  <div class="card">
+    <h3>📖 Parts of a Name</h3>
+    <div style="background:var(--pm);border-radius:14px;padding:20px;text-align:center;margin:10px 0">
+      <div style="font-size:1.4rem;color:var(--gold);font-weight:bold">María José García López</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
+        <div style="background:rgba(0,229,160,.15);border:1px solid var(--mint);border-radius:8px;padding:8px">
+          <div style="color:var(--mint);font-size:.8rem">FIRST NAME</div>
+          <div style="font-weight:bold">María</div>
+        </div>
+        <div style="background:rgba(255,215,0,.1);border:1px solid var(--gold);border-radius:8px;padding:8px">
+          <div style="color:var(--gold);font-size:.8rem">MIDDLE NAME</div>
+          <div style="font-weight:bold">José</div>
+        </div>
+        <div style="background:rgba(107,63,203,.3);border:1px solid var(--pl);border-radius:8px;padding:8px">
+          <div style="color:var(--pg);font-size:.8rem">LAST NAME / SURNAME</div>
+          <div style="font-weight:bold">García</div>
+        </div>
+        <div style="background:rgba(107,63,203,.2);border:1px solid var(--pl);border-radius:8px;padding:8px">
+          <div style="color:var(--pg);font-size:.8rem">MOTHER'S LAST NAME</div>
+          <div style="font-weight:bold">López</div>
+        </div>
+      </div>
+    </div>
+    <div class="rule-box">
+      <h4>💡 Important Differences</h4>
+      <ul>
+        <li><strong>First name</strong> = given name (the name parents gave you)</li>
+        <li><strong>Last name / Surname</strong> = family name (your father's last name)</li>
+        <li><strong>Middle name</strong> = optional name between first and last</li>
+        <li>In English, the <strong>first name comes first</strong> (opposite to formal Spanish documents!)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🗣️ Common Questions</h3>
+    <table>
+      <tr><th>Question</th><th>Answer</th></tr>
+      <tr><td>What's your name?</td><td class="highlight">My name is María.</td></tr>
+      <tr><td>What's your first name?</td><td class="highlight">My first name is María.</td></tr>
+      <tr><td>What's your last name?</td><td class="highlight">My last name is García.</td></tr>
+      <tr><td>How do you spell that?</td><td class="highlight">G-A-R-C-I-A</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🧩 Quiz — First or Last name?</h3>
+    <div id="names-quiz"></div>
+  </div>
+
+  <div class="nav-arrows">
+    <button class="btn-prev" onclick="goTo('possessiveAdj')">← Possessive Adj.</button>
+    <button class="btn-next" onclick="goTo('numbers')">Next: Numbers →</button>
+  </div>
+</div>
+
+<!-- ===================== NUMBERS ===================== -->
+<div class="section" id="sec-numbers">
+  <div class="sec-header">
+    <span class="sec-emoji">🔢</span>
+    <h2>Numbers 0–20</h2>
+    <p>Count in English!</p>
+  </div>
+
+  <div class="card">
+    <h3>🎬 Watch & Learn</h3>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/DR-bFmLsFRs" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔢 Tap to see the word!</h3>
+    <div class="number-grid" id="num-grid"></div>
+  </div>
+
+  <div class="card">
+    <h3>⚠️ Tricky Numbers</h3>
+    <div class="rule-box">
+      <h4>Teen numbers (13–19): always end in -TEEN</h4>
+      <ul>
+        <li><strong>13</strong> = thir<strong>teen</strong> (not threeTEEN)</li>
+        <li><strong>15</strong> = fif<strong>teen</strong> (not fiveTEEN)</li>
+        <li><strong>18</strong> = eigh<strong>teen</strong> (not eightTEEN — no T!)</li>
+      </ul>
+    </div>
+    <div class="rule-box">
+      <h4>Zero: 3 ways to say it!</h4>
+      <ul>
+        <li><strong>zero</strong> — in math, temperatures</li>
+        <li><strong>oh</strong> — in phone numbers (555-<strong>oh</strong>-12)</li>
+        <li><strong>nil</strong> — in soccer/sports scores</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🧩 Quiz — Spell the number!</h3>
+    <div id="numbers-quiz"></div>
+  </div>
+
+  <div class="nav-arrows">
+    <button class="btn-prev" onclick="goTo('names')">← Names</button>
+    <button class="btn-next" onclick="goTo('personal')">Next: Personal Info →</button>
+  </div>
+</div>
+
+<!-- ===================== PERSONAL INFO ===================== -->
+<div class="section" id="sec-personal">
+  <div class="sec-header">
+    <span class="sec-emoji">📱</span>
+    <h2>Personal Information</h2>
+    <p>Phone numbers, email addresses, and more!</p>
+  </div>
+
+  <div class="card">
+    <h3>📞 Phone Numbers</h3>
+    <div class="rule-box">
+      <h4>How to say phone numbers in English:</h4>
+      <p>Say each digit one by one. Group them naturally.</p>
+    </div>
+    <table>
+      <tr><th>Number</th><th>How to say it</th></tr>
+      <tr><td>555-0192</td><td class="highlight">five-five-five, oh-one-nine-two</td></tr>
+      <tr><td>800-1234</td><td class="highlight">eight-hundred, one-two-three-four</td></tr>
+      <tr><td>+52 55 1234 5678</td><td class="highlight">plus five-two, five-five, one-two-three-four, five-six-seven-eight</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>📧 Email Addresses</h3>
+    <div class="rule-box">
+      <h4>Email symbols in English:</h4>
+    </div>
+    <table>
+      <tr><th>Symbol</th><th>Name in English</th><th>Example</th></tr>
+      <tr><td class="highlight">@</td><td>at</td><td>maria<strong>@</strong>gmail.com</td></tr>
+      <tr><td class="highlight">.</td><td>dot</td><td>gmail<strong>.</strong>com</td></tr>
+      <tr><td class="highlight">_</td><td>underscore</td><td>maria<strong>_</strong>garcia</td></tr>
+      <tr><td class="highlight">-</td><td>hyphen / dash</td><td>maria<strong>-</strong>garcia</td></tr>
+      <tr><td class="highlight">123</td><td>one-two-three</td><td>user<strong>123</strong>@email.com</td></tr>
+    </table>
+    <div class="example">📧 luisfranco.132003@gmail.com<br>
+    → "luis franco DOT one-three-two-zero-zero-three AT gmail DOT com"</div>
+  </div>
+
+  <div class="card">
+    <h3>📝 Personal Info Questions</h3>
+    <table>
+      <tr><th>Question</th><th>Answer</th></tr>
+      <tr><td>What's your phone number?</td><td class="highlight">My number is 555-0192.</td></tr>
+      <tr><td>What's your email address?</td><td class="highlight">It's name@gmail.com</td></tr>
+      <tr><td>What's your address?</td><td class="highlight">My address is 123 Main Street.</td></tr>
+      <tr><td>What's your nationality?</td><td class="highlight">I'm Mexican. / I'm from Mexico.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🧩 Quiz — Email symbols!</h3>
+    <div id="personal-quiz"></div>
+  </div>
+
+  <div class="nav-arrows">
+    <button class="btn-prev" onclick="goTo('numbers')">← Numbers</button>
+    <button class="btn-next" onclick="goTo('whQuestions')">Next: WH- Questions →</button>
+  </div>
+</div>
+
+<!-- ===================== WH- QUESTIONS ===================== -->
+<div class="section" id="sec-whQuestions">
+  <div class="sec-header">
+    <span class="sec-emoji">🌟</span>
+    <h2>WH- Questions with BE</h2>
+    <p>NEW TOPIC — What, Where, Who + Verb BE</p>
+  </div>
+
+  <div class="card" style="border-color:var(--gold)">
+    <h3>⭐ Coming Up Next in Class!</h3>
+    <p style="font-size:.85rem;color:var(--pg)">This is a preview of what you'll learn in your next class. Study it here first!</p>
+  </div>
+
+  <div class="card">
+    <h3>🎬 Watch & Learn</h3>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/mEl_KFJ9FbM" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📖 WH- Question Words + BE</h3>
+    <div class="rule-box">
+      <h4>Formula: WH- word + BE + Subject ?</h4>
+    </div>
+    <table>
+      <tr><th>WH- Word</th><th>Asks about</th><th>Example</th></tr>
+      <tr><td class="highlight">What</td><td>Things / jobs / names</td><td>What is your name?</td></tr>
+      <tr><td class="highlight">Where</td><td>Places</td><td>Where are you from?</td></tr>
+      <tr><td class="highlight">Who</td><td>People</td><td>Who is she?</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>💬 Common WH- Questions</h3>
+    <table>
+      <tr><th>Question</th><th>Answer</th></tr>
+      <tr><td class="highlight">What is your name?</td><td>My name is Luis.</td></tr>
+      <tr><td class="highlight">What's your job?</td><td>I'm a teacher.</td></tr>
+      <tr><td class="highlight">Where are you from?</td><td>I'm from Mexico.</td></tr>
+      <tr><td class="highlight">Where is the school?</td><td>It's on Main Street.</td></tr>
+      <tr><td class="highlight">Who is she?</td><td>She's my teacher.</td></tr>
+      <tr><td class="highlight">Who are they?</td><td>They're my classmates.</td></tr>
+    </table>
+    <div class="example">🗣️ A: "Who is he?" B: "He's Mr. García. He's our English teacher."</div>
+    <div class="example">🗣️ A: "Where are you from?" B: "I'm from Guadalajara. And you?" A: "I'm from Mexico City."</div>
+  </div>
+
+  <div class="card">
+    <h3>🔗 Contractions in WH- Questions</h3>
+    <table>
+      <tr><th>Full Form</th><th>Contraction</th></tr>
+      <tr><td>What is your name?</td><td class="highlight">What's your name?</td></tr>
+      <tr><td>Where is the school?</td><td class="highlight">Where's the school?</td></tr>
+      <tr><td>Who is she?</td><td class="highlight">Who's she?</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🧩 Quiz — Build the WH- question!</h3>
+    <div id="wh-quiz"></div>
+  </div>
+
+  <div class="card" style="text-align:center;background:linear-gradient(135deg,rgba(255,215,0,.1),rgba(107,63,203,.2));border-color:var(--gold)">
+    <div style="font-size:3rem">🎉</div>
+    <h3 style="color:var(--gold);margin:8px 0">You finished all the topics!</h3>
+    <p style="font-size:.85rem;color:var(--pg);margin-bottom:16px">Excellent work! You've reviewed all the content from Workbook 0.</p>
+    <button class="check-btn" onclick="goTo('home')" style="max-width:250px;margin:0 auto;display:block">🏠 Back to Home</button>
+  </div>
+
+  <div class="nav-arrows">
+    <button class="btn-prev" onclick="goTo('personal')">← Personal Info</button>
+    <button class="btn-next" onclick="goTo('home')">🏠 Finish!</button>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// ======================== NAVIGATION ========================
+const sectionOrder = ['home','greetings','howareyou','goodbye','articles','occupations','alphabet','verbBe','contractions','questions','titles','possessiveNouns','possessiveAdj','names','numbers','personal','whQuestions'];
+let completedSections = JSON.parse(localStorage.getItem('gci_completed') || '[]');
+let currentSection = 'home';
+
+function goTo(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  currentSection = id;
+  document.getElementById('nav-menu').classList.remove('open');
+  window.scrollTo(0, 0);
+  updateProgress();
+}
+
+function toggleMenu() {
+  document.getElementById('nav-menu').classList.toggle('open');
+}
+
+function markDone(id) {
+  if (!completedSections.includes(id)) {
+    completedSections.push(id);
+    localStorage.setItem('gci_completed', JSON.stringify(completedSections));
+    updateProgress();
+  }
+}
+
+function updateProgress() {
+  const pct = Math.round((completedSections.length / (sectionOrder.length - 1)) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.querySelectorAll('.nav-item').forEach((el, i) => {
+    const sid = sectionOrder[i];
+    el.classList.toggle('done', completedSections.includes(sid));
+    el.classList.toggle('active', sid === currentSection);
+  });
+  const hp = document.getElementById('home-progress');
+  if (hp) hp.textContent = completedSections.length > 0
+    ? `✅ ${completedSections.length} of ${sectionOrder.length - 1} topics completed! (${pct}%)`
+    : 'Start a topic to track your progress!';
+}
+
+// ======================== QUIZ ENGINE ========================
+function makeQuiz(containerId, questions, sectionId) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  let qi = 0, score = 0;
+
+  function render() {
+    if (qi >= questions.length) {
+      el.innerHTML = `<div class="score-display">🎉 ${score}/${questions.length} correct!</div>
+        ${score === questions.length ? '<div style="color:var(--mint);text-align:center;font-size:1.2rem;margin-top:8px">⭐ Perfect score! ⭐</div>' : ''}
+        <button class="check-btn" onclick="restartQuiz('${containerId}', '${sectionId}')">Try Again 🔄</button>`;
+      markDone(sectionId);
+      return;
+    }
+    const q = questions[qi];
+    el.innerHTML = `<div class="quiz-q">Q${qi + 1}/${questions.length}: ${q.q}</div>
+      <div class="options" id="opts-${qi}"></div>
+      <div class="feedback" id="fb-${qi}"></div>`;
+    const opts = document.getElementById('opts-' + qi);
+    shuffle([...q.opts]).forEach(opt => {
+      const b = document.createElement('button');
+      b.className = 'opt-btn';
+      b.textContent = opt;
+      b.onclick = () => checkAnswer(b, opt, q.a, qi, sectionId);
+      opts.appendChild(b);
+    });
+  }
+
+  window['restartQuiz' + containerId] = () => { qi = 0; score = 0; render(); };
+  window['quizScore' + containerId] = () => score;
+
+  function checkAnswer(btn, chosen, correct, idx, sid) {
+    document.querySelectorAll(`#opts-${idx} .opt-btn`).forEach(b => b.onclick = null);
+    const fb = document.getElementById('fb-' + idx);
+    if (chosen === correct) {
+      btn.classList.add('correct');
+      fb.textContent = '✅ Correct!';
+      fb.className = 'feedback good';
+      score++;
+    } else {
+      btn.classList.add('wrong');
+      fb.textContent = `❌ Correct: "${correct}"`;
+      fb.className = 'feedback bad';
+      document.querySelectorAll(`#opts-${idx} .opt-btn`).forEach(b => {
+        if (b.textContent === correct) b.classList.add('correct');
+      });
+    }
+    setTimeout(() => { qi++; render(); }, 1200);
+  }
+
+  // expose restartQuiz globally
+  window['restartQuiz'] = window['restartQuiz'] || {};
+  el._restart = () => { qi = 0; score = 0; render(); };
+  render();
+}
+
+window.restartQuiz = (cid, sid) => {
+  const el = document.getElementById(cid);
+  if (el && el._restart) el._restart();
+};
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+// ======================== MATCHING GAME ========================
+function makeMatch(containerId, pairs, sectionId) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  let selected = null, matched = 0;
+  const shuffledRight = shuffle(pairs.map(p => p[1]));
+
+  el.innerHTML = `<div class="match-grid">
+    <div class="match-col" id="${containerId}-left"></div>
+    <div class="match-col" id="${containerId}-right"></div>
+  </div>
+  <div class="feedback" id="${containerId}-fb"></div>
+  <div id="${containerId}-done" style="display:none" class="score-display">🎉 All matched! Great job!</div>`;
+
+  const left = document.getElementById(containerId + '-left');
+  const right = document.getElementById(containerId + '-right');
+
+  pairs.forEach((p, i) => {
+    const l = document.createElement('div');
+    l.className = 'match-item';
+    l.textContent = p[0];
+    l.dataset.key = i;
+    l.dataset.side = 'left';
+    l.onclick = () => handleMatch(l);
+    left.appendChild(l);
+  });
+
+  shuffledRight.forEach((r, i) => {
+    const ri = document.createElement('div');
+    ri.className = 'match-item';
+    ri.textContent = r;
+    ri.dataset.key = pairs.findIndex(p => p[1] === r);
+    ri.dataset.side = 'right';
+    ri.onclick = () => handleMatch(ri);
+    right.appendChild(ri);
+  });
+
+  function handleMatch(item) {
+    if (item.classList.contains('matched')) return;
+    if (!selected) {
+      selected = item;
+      item.classList.add('selected');
+    } else {
+      if (selected.dataset.side === item.dataset.side) {
+        selected.classList.remove('selected');
+        selected = item;
+        item.classList.add('selected');
+        return;
+      }
+      if (selected.dataset.key === item.dataset.key) {
+        [selected, item].forEach(i => { i.classList.remove('selected'); i.classList.add('matched'); i.onclick = null; });
+        matched++;
+        document.getElementById(containerId + '-fb').textContent = '✅ Match!';
+        document.getElementById(containerId + '-fb').className = 'feedback good';
+        if (matched === pairs.length) {
+          document.getElementById(containerId + '-done').style.display = 'block';
+          markDone(sectionId);
+        }
+      } else {
+        [selected, item].forEach(i => { i.classList.add('wrong-match'); setTimeout(() => i.classList.remove('wrong-match', 'selected'), 500); });
+        document.getElementById(containerId + '-fb').textContent = '❌ Try again!';
+        document.getElementById(containerId + '-fb').className = 'feedback bad';
+      }
+      selected = null;
+    }
+  }
+}
+
+// ======================== ALPHABET SECTION ========================
+const alphaSounds = {A:'AY',B:'BEE',C:'SEE',D:'DEE',E:'EE',F:'EF',G:'JEE',H:'AYCH',I:'EYE',J:'JAY',K:'KAY',L:'EL',M:'EM',N:'EN',O:'OH',P:'PEE',Q:'KYOO',R:'AR',S:'ES',T:'TEE',U:'YOO',V:'VEE',W:'DUB-ul-YOO',X:'EKS',Y:'WHY',Z:'ZEE'};
+
+function buildAlphabet() {
+  const grid = document.getElementById('alpha-grid');
+  const display = document.getElementById('alpha-display');
+  if (!grid) return;
+  'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => {
+    const b = document.createElement('button');
+    b.className = 'alpha-btn';
+    b.textContent = l;
+    b.onclick = () => {
+      display.textContent = `${l} = "${alphaSounds[l]}"`;
+      display.style.color = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6,'0');
+      if (window.speechSynthesis) {
+        const u = new SpeechSynthesisUtterance(l);
+        u.lang = 'en-US';
+        speechSynthesis.speak(u);
+      }
+    };
+    grid.appendChild(b);
+  });
+}
+
+// ======================== NUMBERS SECTION ========================
+const numWords = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+function buildNumbers() {
+  const grid = document.getElementById('num-grid');
+  if (!grid) return;
+  for (let i = 0; i <= 20; i++) {
+    const c = document.createElement('div');
+    c.className = 'num-card';
+    c.innerHTML = `<div class="num">${i}</div><div class="word" id="nw-${i}" style="display:none">${numWords[i]}</div>`;
+    c.onclick = () => {
+      const w = document.getElementById('nw-' + i);
+      w.style.display = w.style.display === 'none' ? 'block' : 'none';
+      if (window.speechSynthesis) {
+        const u = new SpeechSynthesisUtterance(numWords[i]);
+        u.lang = 'en-US';
+        speechSynthesis.speak(u);
+      }
+    };
+    grid.appendChild(c);
+  }
+}
+
+// ======================== JOBS CARDS ========================
+const jobs = [
+  ['👩‍🏫','teacher'],['👨‍🎓','student'],['🏗️','architect'],['🎵','musician'],
+  ['🎭','actor'],['🎤','singer'],['🏃','athlete'],['✈️','flight attendant'],
+  ['🏦','banker'],['🎨','artist'],['👨‍🍳','chef'],['👨‍⚕️','doctor'],
+  ['✍️','writer'],['⚙️','engineer'],['💼','manager'],['📷','photographer'],
+  ['🔬','scientist'],['✈️','pilot']
+];
+
+function buildJobs() {
+  const grid = document.getElementById('jobs-cards');
+  if (!grid) return;
+  jobs.forEach(([emoji, name]) => {
+    const d = document.createElement('div');
+    d.className = 'flashcard';
+    d.onclick = function() { this.classList.toggle('flipped'); };
+    d.innerHTML = `<div class="flashcard-inner">
+      <div class="fc-front"><div style="font-size:1.8rem">${emoji}</div></div>
+      <div class="fc-back">${name}<br><span style="font-size:.7rem">I'm <strong>a${['a','e','i','o','u'].includes(name[0])?'n':''}</strong> ${name}.</span></div>
+    </div>`;
+    grid.appendChild(d);
+  });
+}
+
+// ======================== MOOD GAME ========================
+function buildMoodGame() {
+  const el = document.getElementById('mood-game');
+  if (!el) return;
+  const moods = [
+    {word:'Great!', emoji:'😄', wrong:['😑','😫','😐']},
+    {word:'So-so', emoji:'😑', wrong:['😄','😫','🙂']},
+    {word:'Awful', emoji:'😫', wrong:['😄','🙂','😑']},
+    {word:'Fine', emoji:'😐', wrong:['😄','😫','😑']},
+    {word:'Not bad', emoji:'🙂', wrong:['😫','😑','😐']},
+  ];
+  let idx = 0;
+  function render() {
+    if (idx >= moods.length) { el.innerHTML = '<div class="score-display">🎉 Mood game complete!</div>'; markDone('howareyou'); return; }
+    const m = moods[idx];
+    const opts = shuffle([m.emoji, ...m.wrong]);
+    el.innerHTML = `<div class="quiz-q">What emoji matches: <strong style="color:var(--gold)">"${m.word}"</strong>?</div>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:12px 0">
+        ${opts.map(e => `<button onclick="checkMood(this,'${e}','${m.emoji}')" style="font-size:2rem;background:var(--pm);border:2px solid var(--pl);border-radius:10px;width:60px;height:60px;cursor:pointer">${e}</button>`).join('')}
+      </div>
+      <div class="feedback" id="mood-fb"></div>`;
+  }
+  window.checkMood = (btn, chosen, correct) => {
+    document.querySelectorAll('#mood-game button').forEach(b => b.onclick = null);
+    const fb = document.getElementById('mood-fb');
+    if (chosen === correct) {
+      btn.style.borderColor = 'var(--mint)';
+      fb.textContent = '✅ Correct!'; fb.className = 'feedback good';
+    } else {
+      btn.style.borderColor = 'var(--coral)';
+      fb.textContent = `❌ It was ${correct}`; fb.className = 'feedback bad';
+    }
+    setTimeout(() => { idx++; render(); }, 1000);
+  };
+  render();
+}
+
+// ======================== ALL QUIZZES ========================
+function initQuizzes() {
+  makeQuiz('greet-quiz', [
+    {q:'Someone says "Hi!" What do you say?', a:'Hi! / Hello!', opts:['Hi! / Hello!','Good night!','Bye!','I\'m fine']},
+    {q:'You meet someone new. They say "I\'m Carlos." What do you say?', a:'Nice to meet you, Carlos!', opts:['Nice to meet you, Carlos!','See you later!','I\'m not Carlos.','Good morning!']},
+    {q:'Fill in: "It\'s a ___ to meet you!"', a:'pleasure', opts:['pleasure','meeting','good','fine']},
+    {q:'Which is the most FORMAL greeting?', a:'Good morning!', opts:['Good morning!','Hey!','Hi!','What\'s up?']},
+  ], 'greetings');
+
+  makeQuiz('hay-quiz', [
+    {q:'"How are you?" → Which is NOT a good answer?', a:'See you later!', opts:['Fine, thanks!','Great!','So-so.','See you later!']},
+    {q:'Someone says "How\'s it going?" — What style is this?', a:'Casual', opts:['Casual','Very formal','Written only','Not English']},
+    {q:'After answering, what should you say?', a:'"And you?"', opts:['"And you?"','"See you!"','"I don\'t know."','"Good night!"']},
+    {q:'"How YOU doin\'?" — This style is...', a:'Very casual (like Joey from Friends)', opts:['Very casual (like Joey from Friends)','Very formal','Wrong English','Old-fashioned']},
+  ], 'howareyou');
+
+  makeMatch('bye-match', [
+    ['See you tomorrow!', 'You\'ll meet them the next day'],
+    ['Good night!', 'Saying goodbye at bedtime'],
+    ['Take care!', 'Stay safe / be careful!'],
+    ['See you later!', 'You\'ll meet again soon'],
+    ['Good-bye!', 'Most formal way to leave'],
+  ], 'goodbye');
+
+  makeQuiz('articles-quiz', [
+    {q:'She is ___ engineer.', a:'an', opts:['a','an','the','—']},
+    {q:'He is ___ teacher.', a:'a', opts:['a','an','the','—']},
+    {q:'Close ___ door, please! (we know which door)', a:'the', opts:['a','an','the','—']},
+    {q:'I love ___ music. (music in general)', a:'—', opts:['a','an','the','—']},
+    {q:'"___ university" — which article?', a:'a', opts:['a','an','the','—']},
+    {q:'"___ honest man" — which article?', a:'an', opts:['a','an','the','—']},
+  ], 'articles');
+
+  makeQuiz('jobs-quiz', [
+    {q:'This person makes food in a restaurant: 🍳', a:'chef', opts:['chef','pilot','banker','writer']},
+    {q:'This person takes pictures: 📷', a:'photographer', opts:['photographer','architect','scientist','manager']},
+    {q:'This person flies planes: ✈️', a:'pilot', opts:['pilot','athlete','engineer','actor']},
+    {q:'"I\'m ___ actor." Which article?', a:'an', opts:['an','a','the','—']},
+    {q:'This person does science: 🔬', a:'scientist', opts:['scientist','doctor','engineer','artist']},
+  ], 'occupations');
+
+  makeQuiz('alpha-quiz', [
+    {q:'How do you say the letter "H"?', a:'AYCH', opts:['AYCH','HEE','HA','ETCH']},
+    {q:'How do you say the letter "W"?', a:'DUB-ul-YOO', opts:['DUB-ul-YOO','WEE','WAY','VEE']},
+    {q:'How do you say the letter "G"?', a:'JEE', opts:['JEE','GEE','GUH','JEH']},
+    {q:'How do you say the letter "Y"?', a:'WHY', opts:['WHY','YEE','YAY','EE-WHY']},
+    {q:'How do you say the letter "Z"?', a:'ZEE', opts:['ZEE','ZAH','ZED','ZI']},
+  ], 'alphabet');
+
+  makeQuiz('verbBe-quiz', [
+    {q:'She ___ a doctor.', a:'is', opts:['am','is','are','be']},
+    {q:'We ___ students.', a:'are', opts:['am','is','are','be']},
+    {q:'I ___ a teacher.', a:'am', opts:['am','is','are','be']},
+    {q:'They ___ engineers.', a:'are', opts:['am','is','are','be']},
+    {q:'He ___ a pilot.', a:'is', opts:['am','is','are','be']},
+    {q:'You ___ a singer.', a:'are', opts:['am','is','are','be']},
+  ], 'verbBe');
+
+  makeQuiz('contr-quiz', [
+    {q:'What is the contraction of "They are"?', a:"They're", opts:["They're","Theyre","Theys","Thier"]},
+    {q:'What does "She\'s" mean?', a:'She is', opts:['She is','She was','She has','She are']},
+    {q:'"I am not a doctor." — Short contraction:', a:"I'm not", opts:["I'm not","I amn't","I aren't","I isn't"]},
+    {q:'What is the NEGATIVE contraction of "is not"?', a:"isn't", opts:["isn't","aint","aren't","it not"]},
+    {q:'"We are" → contraction:', a:"We're", opts:["We're","Were","Wer'e","We's"]},
+  ], 'contractions');
+
+  makeQuiz('questions-quiz', [
+    {q:'"She is a teacher." → Question:', a:'Is she a teacher?', opts:['Is she a teacher?','She is a teacher?','Does she a teacher?','Are she a teacher?']},
+    {q:'"Are you a student?" → Short YES answer:', a:'Yes, I am.', opts:['Yes, I am.','Yes, I\'m.','Yes, am I.','Yes, I is.']},
+    {q:'"They are doctors." → Question:', a:'Are they doctors?', opts:['Are they doctors?','Do they doctors?','They are doctors?','Is they doctors?']},
+    {q:'"Is he a pilot?" → Short NO answer:', a:"No, he isn't.", opts:["No, he isn't.","No, he don't.","No, isn't he.","No, he's not a."]},
+  ], 'questions');
+
+  makeQuiz('titles-quiz', [
+    {q:'John Smith (a man) — correct title:', a:'Mr. Smith', opts:['Mr. Smith','Mrs. Smith','Ms. Smith','Miss Smith']},
+    {q:'Ana García — married woman. Title:', a:'Mrs. García', opts:['Mrs. García','Mr. García','Ms. García','Miss García']},
+    {q:'You don\'t know if a woman is married. Use:', a:'Ms.', opts:['Ms.','Mrs.','Mr.','Miss']},
+    {q:'How do you pronounce "Mrs."?', a:'"MIS-iz"', opts:['"MIS-iz"','"MIS-ter"','"MIZ"','"MIS"']},
+    {q:'Which title has NO dot (period)?', a:'Miss', opts:['Miss','Mr.','Mrs.','Ms.']},
+    {q:'How do you pronounce "Ms."?', a:'"MIZ"', opts:['"MIZ"','"MIS"','"MIS-iz"','"MIS-ter"']},
+  ], 'titles');
+
+  makeQuiz('pnoun-quiz', [
+    {q:'The book belongs to Sara. Correct form:', a:"Sara's book", opts:["Sara's book","Saras book","Sara book","The Sara book"]},
+    {q:'"The students\' books" means:', a:'The books belong to the students (plural)', opts:['The books belong to the students (plural)','One student owns the books','Sara owns the books','The teacher\'s books']},
+    {q:'"The children\'s toys" — Why use \'s ?', a:'children is irregular plural (not -s)', opts:['children is irregular plural (not -s)','There is only one child','The toys own the children','Mistake']},
+    {q:'"The cat licks ___ paw." Correct:', a:'its', opts:['its',"it's",'their','his']},
+  ], 'possessiveNouns');
+
+  makeQuiz('padj-quiz', [
+    {q:'She is a teacher. ___ name is Ana.', a:'Her', opts:['Her','His','Their','My']},
+    {q:'I am a student. ___ book is blue.', a:'My', opts:['My','Your','His','Their']},
+    {q:'They are doctors. ___ hospital is big.', a:'Their', opts:['Their','His','Our','Her']},
+    {q:'He is a pilot. ___ plane is big.', a:'His', opts:['His','Her','My','Their']},
+    {q:'We are students. ___ teacher is Mr. Park.', a:'Our', opts:['Our','Their','My','Your']},
+  ], 'possessiveAdj');
+
+  makeQuiz('names-quiz', [
+    {q:'"María José García" — what is the FIRST name?', a:'María', opts:['María','José','García','López']},
+    {q:'Another word for "last name" is:', a:'surname', opts:['surname','nickname','title','middle name']},
+    {q:'"How do you spell that?" → You answer:', a:'Letter by letter (G-A-R-C-I-A)', opts:['Letter by letter (G-A-R-C-I-A)','You say the number','You write it','You don\'t answer']},
+    {q:'In English, which name comes FIRST?', a:'First name (given name)', opts:['First name (given name)','Last name','Middle name','Title']},
+  ], 'names');
+
+  makeQuiz('numbers-quiz', [
+    {q:'How do you say 15 in English?', a:'fifteen', opts:['fifteen','fiveteen','fifthteen','fivteen']},
+    {q:'How do you say 13 in English?', a:'thirteen', opts:['thirteen','threeteen','thirthteen','thirtten']},
+    {q:'In phone numbers, 0 is usually said as:', a:'oh', opts:['oh','zero','nil','nothing']},
+    {q:'How do you say 18?', a:'eighteen', opts:['eighteen','eightteen','eighthteen','eighteenth']},
+    {q:'How do you say 12?', a:'twelve', opts:['twelve','twelvth','twleve','twelf']},
+  ], 'numbers');
+
+  makeQuiz('personal-quiz', [
+    {q:'In "user@gmail.com", the @ symbol is called:', a:'"at"', opts:['"at"','"commercial"','"email"','"slash"']},
+    {q:'In "user_name", the _ symbol is called:', a:'underscore', opts:['underscore','dash','hyphen','strike']},
+    {q:'In "gmail.com", the . is called:', a:'dot', opts:['dot','period','point','comma']},
+    {q:'"555-0192" — the - symbol is called:', a:'hyphen / dash', opts:['hyphen / dash','underscore','dot','bar']},
+  ], 'personal');
+
+  makeQuiz('wh-quiz', [
+    {q:'___ is your name? → "My name is Luis."', a:'What', opts:['What','Where','Who','How']},
+    {q:'___ are you from? → "I\'m from Mexico."', a:'Where', opts:['Where','What','Who','Which']},
+    {q:'___ is she? → "She\'s my teacher."', a:'Who', opts:['Who','What','Where','How']},
+    {q:'"What is your job?" → Contraction:', a:"What's your job?", opts:["What's your job?","Whats your job?","What job you?","Where's your job?"]},
+    {q:'"Where is the school?" → Contraction:', a:"Where's the school?", opts:["Where's the school?","Wheres the school?","Where school is?","What's the school?"]},
+  ], 'whQuestions');
+}
+
+// ======================== INIT ========================
+document.addEventListener('DOMContentLoaded', () => {
+  buildAlphabet();
+  buildNumbers();
+  buildJobs();
+  buildMoodGame();
+  initQuizzes();
+  updateProgress();
+});
+</script>
+</body>
+</html>
