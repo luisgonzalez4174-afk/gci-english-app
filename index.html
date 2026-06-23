@@ -188,7 +188,7 @@ for(let i=0;i<40;i++){
 <!-- Navigation -->
 <div id="nav">
   <div id="nav-top">
-    <h1>⭐ GCI Galaxy — Workbook 0</h1>
+    <h1>⭐ <span id="user-name-display" onclick="showChangeName()" style="cursor:pointer" title="Change name">GCI Galaxy</span></h1>
     <button id="menu-btn" onclick="toggleMenu()">☰</button>
   </div>
   <div id="nav-menu">
@@ -220,7 +220,7 @@ for(let i=0;i<40;i++){
     <div style="font-size:3rem;animation:bounce 2s ease-in-out infinite">🌟</div>
     <h1>GCI Galaxy</h1>
     <p style="font-size:1rem;color:var(--gold);margin:6px 0">English Review — Workbook 0</p>
-    <p>Practice all your English topics! Tap any topic below to start.</p>
+    <p id="home-greeting">Practice all your English topics! Tap any topic below to start.</p>
   </div>
   <div class="card">
     <h3>📚 Topics to Study</h3>
@@ -1276,7 +1276,45 @@ for(let i=0;i<40;i++){
 <script>
 // ======================== NAVIGATION ========================
 const sectionOrder = ['home','greetings','howareyou','goodbye','articles','occupations','alphabet','verbBe','contractions','questions','titles','possessiveNouns','possessiveAdj','names','numbers','personal','whQuestions'];
-let completedSections = JSON.parse(localStorage.getItem('gci_completed') || '[]');
+// ── USER SYSTEM ──
+let WB0_USER = '';
+const WB0_NAME_KEY = 'gci_wb0_username';
+const wb0ProgKey = () => 'gci_wb0_progress_' + WB0_USER;
+
+function wb0ApplyUser(name){
+  WB0_USER = name.trim();
+  localStorage.setItem(WB0_NAME_KEY, WB0_USER);
+  completedSections = JSON.parse(localStorage.getItem(wb0ProgKey()) || '[]');
+  const nd = document.getElementById('user-name-display');
+  if(nd) nd.textContent = WB0_USER + ' — WB0';
+  const hg = document.getElementById('home-greeting');
+  if(hg) hg.textContent = 'Hello, ' + WB0_USER + '! Tap any topic below to start. 🌟';
+  updateProgress();
+}
+
+function wb0ConfirmName(){
+  const inp = document.getElementById('wb0-name-input');
+  const val = (inp ? inp.value : '').trim();
+  if(!val){ if(inp){ inp.style.borderColor='var(--coral)'; inp.placeholder='Write your name first!'; } return; }
+  document.getElementById('wb0-name-modal').style.display = 'none';
+  wb0ApplyUser(val);
+}
+
+function showChangeName(){
+  const cur = document.getElementById('wb0-name-input-change');
+  if(cur) cur.value = WB0_USER;
+  document.getElementById('wb0-change-modal').style.display = 'flex';
+}
+
+function wb0ConfirmChangeName(){
+  const inp = document.getElementById('wb0-name-input-change');
+  const val = (inp ? inp.value : '').trim();
+  if(!val) return;
+  document.getElementById('wb0-change-modal').style.display = 'none';
+  wb0ApplyUser(val);
+}
+
+let completedSections = [];
 let currentSection = 'home';
 
 function goTo(id) {
@@ -1296,7 +1334,7 @@ function toggleMenu() {
 function markDone(id) {
   if (!completedSections.includes(id)) {
     completedSections.push(id);
-    localStorage.setItem('gci_completed', JSON.stringify(completedSections));
+    localStorage.setItem(wb0ProgKey(), JSON.stringify(completedSections));
     updateProgress();
   }
 }
@@ -1694,9 +1732,54 @@ document.addEventListener('DOMContentLoaded', () => {
   buildJobs();
   buildMoodGame();
   initQuizzes();
-  updateProgress();
+  const _sn = localStorage.getItem(WB0_NAME_KEY);
+  if(_sn && _sn.trim()){
+    document.getElementById('wb0-name-modal').style.display = 'none';
+    wb0ApplyUser(_sn);
+  } else {
+    updateProgress();
+    setTimeout(()=>{ const i=document.getElementById('wb0-name-input'); if(i) i.focus(); }, 300);
+  }
 });
 </script>
+
+<!-- REGISTRO DE NOMBRE WB0 -->
+<div id="wb0-name-modal" style="position:fixed;inset:0;z-index:10000;background:rgba(13,5,48,.97);display:flex;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(8px)">
+  <div style="background:linear-gradient(135deg,#1a0a4e,#2a1060);border:2px solid #4a2c8a;border-radius:24px;padding:36px 24px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(74,44,138,.5)">
+    <div style="font-size:3.5rem;margin-bottom:8px">⭐</div>
+    <h2 style="font-family:'Segoe UI',Arial,sans-serif;color:#ffd700;margin:0 0 6px;font-size:1.5rem">Welcome to GCI Galaxy!</h2>
+    <p style="color:#9d72f0;font-size:.9rem;margin:0 0 4px;font-weight:600">English Review — Workbook 0</p>
+    <p style="color:#9d72f0;font-size:.85rem;margin:0 0 22px;opacity:.85">What's your name? We'll save your progress every time you practice. 🚀</p>
+    <input id="wb0-name-input" type="text" maxlength="30" placeholder="Your name or nickname..."
+      style="width:100%;padding:14px;border-radius:12px;border:2px solid #4a2c8a;background:#0d0530;color:#fff;font-size:1rem;outline:none;margin-bottom:14px;text-align:center;transition:.2s"
+      onkeydown="if(event.key==='Enter') wb0ConfirmName()">
+    <button type="button" onclick="wb0ConfirmName()"
+      style="width:100%;padding:14px;background:linear-gradient(135deg,#4a2c8a,#9d72f0);color:#fff;border:none;border-radius:12px;font-weight:700;font-size:1.05rem;cursor:pointer;box-shadow:0 4px 18px rgba(74,44,138,.5)">
+      🚀 Start Learning!
+    </button>
+  </div>
+</div>
+
+<!-- CAMBIAR NOMBRE WB0 -->
+<div id="wb0-change-modal" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(13,5,48,.92);align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(8px)">
+  <div style="background:linear-gradient(135deg,#1a0a4e,#2a1060);border:2px solid #4a2c8a;border-radius:24px;padding:32px 24px;max-width:360px;width:100%;text-align:center">
+    <h2 style="color:#ffd700;margin:0 0 8px;font-size:1.2rem">✏️ Change Name</h2>
+    <p style="color:#9d72f0;font-size:.82rem;margin:0 0 16px">Your current progress stays saved.</p>
+    <input id="wb0-name-input-change" type="text" maxlength="30" placeholder="New name..."
+      style="width:100%;padding:14px;border-radius:12px;border:2px solid #4a2c8a;background:#0d0530;color:#fff;font-size:1rem;outline:none;margin-bottom:12px;text-align:center"
+      onkeydown="if(event.key==='Enter') wb0ConfirmChangeName()">
+    <div style="display:flex;gap:10px">
+      <button type="button" onclick="document.getElementById('wb0-change-modal').style.display='none'"
+        style="flex:1;padding:12px;background:#1a0a4e;color:#9d72f0;border:1px solid #4a2c8a;border-radius:10px;font-weight:700;font-size:.9rem;cursor:pointer">
+        Cancel
+      </button>
+      <button type="button" onclick="wb0ConfirmChangeName()"
+        style="flex:1;padding:12px;background:linear-gradient(135deg,#4a2c8a,#9d72f0);color:#fff;border:none;border-radius:10px;font-weight:700;font-size:.9rem;cursor:pointer">
+        ✅ Save
+      </button>
+    </div>
+  </div>
+</div>
 
 <div id="pwa-install" style="display:none;position:fixed;bottom:84px;right:16px;z-index:9999;background:linear-gradient(135deg,#4a2c8a,#9d72f0);color:#fff;border:none;padding:12px 18px;border-radius:999px;font-family:'Segoe UI',Arial,sans-serif;font-weight:700;font-size:14px;box-shadow:0 4px 20px rgba(74,44,138,.6);cursor:pointer;align-items:center;gap:8px;flex-direction:row" onclick="installPWA()">
   📲 Instalar App
