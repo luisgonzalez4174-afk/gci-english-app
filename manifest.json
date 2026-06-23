@@ -1,0 +1,13 @@
+{
+  "name": "GCI Galaxy · English Review Workbook 0",
+  "short_name": "GCI WB0",
+  "description": "Interactive English review — GCI Galaxy Workbook 0",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d0530",
+  "theme_color": "#4a2c8a",
+  "lang": "en",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
